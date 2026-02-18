@@ -1,0 +1,85 @@
+{
+    "name": "haeckel/money",
+    "description": "Library to manage monetary values",
+    "type": "library",
+    "require-dev": {
+        "phpmd/phpmd": "@stable",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^10.0",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "license": "LGPL-3.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "Haeckel\\Money\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Haeckel\\Money\\Test\\": "test/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Dominik Häckel"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "haeckel/basic-decimal-arithmetic": "dev-main"
+    },
+    "scripts": {
+        "test": [
+            "@putenv XDEBUG_MODE=coverage",
+            "vendor/bin/phpunit"
+        ],
+        "phpstan": [
+            "vendor/bin/phpstan"
+        ],
+        "cs": [
+            "vendor/bin/phpcs src/"
+        ],
+        "cbf": [
+            "vendor/bin/phpcbf src/"
+        ],
+        "ci": [
+            "@cbf -q",
+            "@cs -q",
+            "@phpmd",
+            "@phpstan -q",
+            "@test --no-progress"
+        ],
+        "local-ci": [
+            "@cbf",
+            "@cs",
+            "@phpmd-local",
+            "@phpstan --no-progress",
+            "@test --coverage-html .phpunit/html-coverage"
+        ],
+         "phpmd": [
+            "vendor/bin/phpmd src/ github phpmd.xml"
+        ],
+        "phpmd-local": [
+            "vendor/bin/phpmd src/ text phpmd.xml --cache"
+        ]
+    },
+    "archive": {
+        "exclude": [
+            "/test/",
+            "phpcs.xml.dist",
+            "phpstan.dist.neon",
+            "phpunit.xml",
+            ".gitignore",
+            ".githooks",
+            ".github"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    }
+}
